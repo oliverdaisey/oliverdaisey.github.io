@@ -1,16 +1,61 @@
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<!--
+  LPASeed interactive cell.
+
+  The hidden "lpaseed-loader" cell runs the library source (copied verbatim from
+  https://github.com/oliverdaisey/sage/blob/develop/src/sage/combinat/lp_algebra_seed.py)
+  inside its own module namespace, so the module's imports (e.g. a plain `var`)
+  cannot overwrite the interactive Sage globals used by the example cell. Only
+  `LPASeed` is exported. Both cells share one kernel via linkKey.
+
+  To update: replace everything between the r''' and ''' markers below with the
+  new source (it must not contain ''' and must not end with a backslash).
+-->
 <script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script>
 <script>
-sagecell.makeSagecell({inputLocation:  '#mycell',
-                        template:       sagecell.templates.minimal, linked: true, autoeval: true, linkKey: 'same', hide: ["editor","fullScreen","language","evalButton","permalink","output","done","sessionFiles"],
-                        evalButtonText: 'Activate'});
-sagecell.makeSagecell({inputLocation: 'div.compute', linked: true, linkKey: 'same',  
-                        evalButtonText: 'Evaluate'});
+(function () {
+  function fail(msg) {
+    var box = document.getElementById('lpaseed-status');
+    if (box) { box.textContent = msg; box.style.display = 'block'; }
+  }
+  function init() {
+    if (!window.sagecell || !sagecell.makeSagecell) {
+      fail('The interactive Sage cell could not be loaded (sagecell.sagemath.org may be unavailable). Please try again later.');
+      return;
+    }
+    try {
+      sagecell.makeSagecell({
+        inputLocation: '#lpaseed-loader',
+        template: sagecell.templates.minimal,
+        linked: true,
+        linkKey: 'lpaseed',
+        autoeval: true,
+        hide: ['editor', 'fullScreen', 'language', 'permalink', 'done', 'sessionFiles'],
+        evalButtonText: 'Reload LPASeed'
+      });
+      sagecell.makeSagecell({
+        inputLocation: '#lpaseed-example',
+        linked: true,
+        linkKey: 'lpaseed',
+        hide: ['fullScreen', 'language', 'permalink', 'sessionFiles'],
+        evalButtonText: 'Evaluate'
+      });
+    } catch (e) {
+      fail('The interactive Sage cell failed to start: ' + e);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
 </script>
-<div id="mycell">
-    <pre>
+<div id="lpaseed-status" style="display:none;color:#b00020;font-weight:600;margin:8px 0;"></div>
+<div id="lpaseed-loader">
+<pre>
 <script type="text/x-sage">
+import sys as _sys, types as _types
+_lpaseed_src = r'''
 r"""
 Laurent Phenomenon Algebra Seeds
 
@@ -1419,16 +1464,26 @@ def _remove_repeat_indices(L) -> list:
             index += 2  # skip over next element
 
     return _remove_repeat_indices(G) if flag else G
- </script>
- </pre>
+'''
+_lpaseed_mod = _types.ModuleType("lp_algebra_seed")
+_lpaseed_mod.__file__ = "lp_algebra_seed.py"
+_sys.modules["lp_algebra_seed"] = _lpaseed_mod
+try:
+    exec(compile(_lpaseed_src, "lp_algebra_seed.py", "exec"), _lpaseed_mod.__dict__)
+    LPASeed = _lpaseed_mod.LPASeed
+    print("LPASeed loaded. If the example below reports NameError: LPASeed, click 'Reload LPASeed'.")
+except Exception as _e:
+    print("Could not load LPASeed: %s: %s" % (type(_e).__name__, _e))
+    raise
+</script>
+</pre>
 </div>
 
-
-<div class="compute">
-    <pre>
-    <script type="text/x-sage">
-var("x1,x2,x3") # variables
-coeffs = [var("a%d" %i) for i in range(1, 10)] # coefficients
+<div id="lpaseed-example">
+<pre>
+<script type="text/x-sage">
+x1, x2, x3 = var("x1, x2, x3")  # cluster variables
+a1, a2, a3, a4, a5, a6, a7, a8, a9 = var("a1, a2, a3, a4, a5, a6, a7, a8, a9")  # coefficients
 S = LPASeed({x1: a1 + a2*x2 + a3*x3, x2: a4 + a5*x1 + a6*x3, x3: a7 + a8*x1 + a9*x2})
 G = S.exchange_graph(); G.plot()
 </script>
