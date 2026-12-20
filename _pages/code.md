@@ -16,3 +16,7 @@ On this page are some interactive code cells that demonstrate the functionality 
 Type your own Sage code with the functionality of my `LPASeed` class. Documentation available [here](/lp_algebra_seed_docs/classlp__algebra__seed_1_1_l_p_a_seed.html). Source available [here](https://github.com/oliverdaisey/sage/blob/develop/src/sage/combinat/lp_algebra_seed.py) (not yet merged into Sage).
 
 {% include sagecode.html %}
+
+### Rank-Three Exchange Polytopes
+
+{% include rank-three-polytopes.html %}

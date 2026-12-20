@@ -1,0 +1,68 @@
+<div id="lp-polytopes" data-catalogue="{{ '/assets/data/rank-three-polytopes.json' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/rank-three-polytopes.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/rank-three-polytopes.js' | relative_url }}"></script>
+  <div id="lp-loading" role="status">Loading polytopes&hellip;</div>
+  <div id="lp-browser" hidden>
+    <div class="lp-controls">
+      <label>Clusters<select id="lp-clusters"></select></label>
+      <label>Polytope<select id="lp-type"></select></label>
+      <div class="lp-navigation">
+        <button id="lp-prev" type="button" aria-label="Previous polytope" title="Previous polytope">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+        </button>
+        <span id="lp-position" aria-live="polite" aria-atomic="true"></span>
+        <button id="lp-next" type="button" aria-label="Next polytope" title="Next polytope">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </button>
+      </div>
+      <button id="lp-toggle" type="button" aria-expanded="false" aria-controls="lp-filters">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6h3m4 0h9M2 14h9m4 0h3"/><circle cx="7" cy="6" r="2"/><circle cx="13" cy="14" r="2"/></svg>
+        <span>Filters</span>
+      </button>
+    </div>
+    <div id="lp-filters" hidden>
+      <div class="lp-totals">
+        <label>Vertices<select data-count="vertices"></select></label>
+        <label>Edges<select data-count="edges"></select></label>
+        <label>Facets<select data-count="facets"></select></label>
+        <button id="lp-clear" type="button" class="lp-link">Clear filters</button>
+      </div>
+      <div class="lp-polygons">
+        <label>Triangles<select data-count="3"></select></label>
+        <label>Quadrilaterals<select data-count="4"></select></label>
+        <label>Pentagons<select data-count="5"></select></label>
+        <label>Hexagons<select data-count="6"></select></label>
+        <label>Octagons<select data-count="8"></select></label>
+      </div>
+    </div>
+    <div class="lp-view">
+      <canvas id="lp-solid" tabindex="0" aria-label="Polytope. Drag or use the arrow keys to rotate." title="Drag to rotate"></canvas>
+      <div class="lp-tools">
+        <button id="lp-in" type="button" aria-label="Zoom in" title="Zoom in">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14M10 3v14"/></svg>
+        </button>
+        <button id="lp-out" type="button" aria-label="Zoom out" title="Zoom out">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14"/></svg>
+        </button>
+        <button id="lp-reset" type="button" aria-label="Reset view" title="Reset view">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3v5h5M3 8a7 7 0 1 1 .5 5"/></svg>
+        </button>
+      </div>
+      <div class="lp-caption">
+        <span id="lp-counts"></span>
+        <label><input type="checkbox" id="lp-hidden">Hidden edges</label>
+      </div>
+    </div>
+    <div class="lp-row">
+      <label for="lp-graph">graph6</label>
+      <input id="lp-graph" type="text" readonly spellcheck="false">
+      <button id="lp-copy-graph" class="lp-link" type="button" aria-label="Copy graph6">Copy</button>
+    </div>
+    <div class="lp-row">
+      <span title="Seed over the integers">Seed</span>
+      <div id="lp-seed"></div>
+      <button id="lp-copy-seed" class="lp-link" type="button" title="Copy seed for the Sage cell above">Copy Sage</button>
+    </div>
+    <span class="sr-only" id="lp-feedback" role="status"></span>
+  </div>
+</div>
