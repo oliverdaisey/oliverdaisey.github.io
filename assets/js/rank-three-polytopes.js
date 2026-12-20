@@ -35,7 +35,7 @@
     return [...new Set(items.map(item => item.counts[key] || 0))].sort((a, b) => a - b);
   }
 
-  function applyFilters() {
+  function applyFilters(preferred = current) {
     const active = filters.filter(input => input.value !== "");
     // Ignore a selector's own constraint when computing its alternatives.
     function eligible(except) {
@@ -52,7 +52,7 @@
     get("toggle").querySelector("span").textContent = active.length ? "Filters (" + active.length + ")" : "Filters";
     get("clear").disabled = !active.length;
     clusters.replaceChildren(...numbers(matches, "vertices").map(n => new Option(n, n)));
-    select(matches.includes(current) ? current : matches[0]);
+    select(matches.includes(preferred) ? preferred : matches[0]);
   }
 
   function select(item) {
@@ -146,7 +146,7 @@
     for (const input of filters) input.value = "";
     applyFilters();
   };
-  for (const input of filters) input.onchange = applyFilters;
+  for (const input of filters) input.onchange = () => applyFilters();
   clusters.onchange = () => select(matches.find(t => t.counts.vertices === Number(clusters.value)));
   type.onchange = () => select(matches.find(t => t.id === type.value));
   get("prev").onclick = () => select(matches[matches.indexOf(current) - 1]);
@@ -297,8 +297,13 @@
     .then(data => {
       catalogue = data.map(prepare);
       get("browser").hidden = false;
-      applyFilters();
+      // Appendix B links identify a type, independently of its position in the list.
+      const id = new URLSearchParams(window.location.search).get("polytope");
+      const initial = catalogue.find(item => item.id === id);
+      applyFilters(initial);
       get("loading").hidden = true;
+      // The fragment may have been reached while only the loading line was visible.
+      if (initial) root.scrollIntoView();
     })
     .catch(error => {
       get("loading").textContent = "Could not load the polytope catalogue.";
